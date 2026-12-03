@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "뉴스 단어 저장",
+  "version": "0.1.0",
+  "description": "영어 뉴스에서 모르는 단어를 저장합니다.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_title": "뉴스 단어 저장 열기"
+  },
+  "side_panel": {
+    "default_path": "panel/index.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "shared/word.js",
+        "content/content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
